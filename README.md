@@ -8,7 +8,7 @@ Play it at https://noowxela.github.io/hanabi-taikai/. A push to `main` builds th
 
 ## Run
 
-Requires Node.js 20.19+ (or 22.12+).
+Requires Node.js 24.
 
 ```bash
 npm install
@@ -21,9 +21,12 @@ Vite prints a local URL and a network URL (`--host`), so a phone on the same net
 | --- | --- |
 | `npm run dev` | Dev server |
 | `npm run check` | Typecheck (`tsc --noEmit`) |
+| `npm run lint` | Palette, render, and docs consistency checks |
+| `npm test` | Unit tests for palette, framing, loops, walk, and saves |
 | `npm run build` | Typecheck and write `dist/` |
 | `npm run preview` | Serve the production build |
 | `npm run solve:train` | Check that every Night Market Train level is solvable at its par |
+| `npm run test:browser` | Playwright smoke of the town HUD controls |
 
 ## Play
 
@@ -68,4 +71,4 @@ src/ui/              HUD, dialogs, panels, prompts
 src/save.ts          localStorage helpers
 ```
 
-Design notes are in [`docs/architecture.md`](docs/architecture.md) and [`docs/sdd/INDEX.md`](docs/sdd/INDEX.md).
+Design notes are in [`docs/architecture.md`](docs/architecture.md). Historical SDDs are in [`docs/archive/`](docs/archive/README.md).

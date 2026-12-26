@@ -2,59 +2,23 @@ import * as THREE from 'three';
 import { audio } from '../audio/audio';
 import { toon } from '../render/materials';
 import { block } from './props';
+import {
+  FOX_WALK_POSES,
+  FOX_WALK_SIT,
+  FOX_WALK_STAND,
+  WALK_CYCLE,
+  WALK_POSES,
+  WALK_SIT,
+  WALK_STAND,
+  type FoxWalkPose,
+  type WalkPose,
+} from './walkCycle';
 
 const SPEED = 4.5;
 const RUN_SPEED = 9;
 export const PLAYER_RADIUS = 0.35;
-const CYCLE = 0.64;
 const QUARTER = Math.PI / 2;
-
-interface Pose {
-  legL: number;
-  legR: number;
-  armL: number;
-  armR: number;
-  /** 0 stands tall. 1 is the shortest, widest body. */
-  squat: number;
-}
-
-/** One stride per foot. Equal 0.40 rad steps, second half mirrors the first. Held, not blended. */
-function stride(legL: number, squat: number): Pose {
-  const legR = -legL;
-  return { legL, legR, armL: -0.75 * legL, armR: -0.75 * legR, squat };
-}
-
-const POSES: Pose[] = [
-  stride(0.6, 0.55),
-  stride(0.2, 1),
-  stride(-0.2, 0),
-  stride(-0.6, 0.55),
-  stride(-0.2, 1),
-  stride(0.2, 0),
-];
-
-const STAND: Pose = { legL: 0, legR: 0, armL: 0, armR: 0, squat: 0 };
-/** Hips rest on a log. Both legs bend forward; arms hang. */
-const SIT: Pose = { legL: 1.35, legR: 1.35, armL: 0.25, armR: 0.25, squat: 0 };
 const SEAT_LIFT = 0.12;
-
-interface FoxPose {
-  fl: number;
-  fr: number;
-  bl: number;
-  br: number;
-}
-
-/** Diagonal trot. Held, not blended. */
-const FOX_POSES: FoxPose[] = [
-  { fl: 0.7, fr: -0.7, bl: -0.7, br: 0.7 },
-  { fl: 0.25, fr: -0.25, bl: -0.25, br: 0.25 },
-  { fl: -0.7, fr: 0.7, bl: 0.7, br: -0.7 },
-  { fl: -0.25, fr: 0.25, bl: 0.25, br: -0.25 },
-];
-const FOX_STAND: FoxPose = { fl: 0, fr: 0, bl: 0, br: 0 };
-/** Low crouch: all four legs tuck. */
-const FOX_SIT: FoxPose = { fl: 1.15, fr: 1.15, bl: 1.15, br: 1.15 };
 const FOX_SEAT_LIFT = 0.04;
 
 /** Town player. Starts as a fox and can change into the kid in the yukata. */
@@ -119,7 +83,7 @@ export class Player {
     block(this.fox, tip, [0.1, 0.1, 0.14], [0, 0.4, -0.76]);
     this.group.add(this.fox);
 
-    this.applyFox(FOX_STAND);
+    this.applyFox(FOX_WALK_STAND);
     this.group.rotation.y = this.facing;
   }
 
@@ -167,8 +131,8 @@ export class Player {
     this.facing = yaw;
     this.group.rotation.y = yaw;
     this.position.y = this.foxForm ? FOX_SEAT_LIFT : SEAT_LIFT;
-    if (this.foxForm) this.applyFox(FOX_SIT);
-    else this.apply(SIT);
+    if (this.foxForm) this.applyFox(FOX_WALK_SIT);
+    else this.apply(WALK_SIT);
   }
 
   stand(): void {
@@ -189,16 +153,16 @@ export class Player {
       this.facing = Math.round(Math.atan2(move.x, move.z) / QUARTER) * QUARTER;
       this.group.rotation.y = this.facing;
       this.walkTime += dt;
-      const count = this.foxForm ? FOX_POSES.length : POSES.length;
-      const cycle = running ? CYCLE / 2 : CYCLE;
+      const count = this.foxForm ? FOX_WALK_POSES.length : WALK_POSES.length;
+      const cycle = running ? WALK_CYCLE / 2 : WALK_CYCLE;
       const index = Math.floor(this.walkTime / (cycle / count)) % count;
       if (index !== this.poseIndex) {
         const step = this.foxForm ? index === 0 || index === 2 : index === 0 || index === 3;
         if (step) audio.step();
         this.poseIndex = index;
       }
-      if (this.foxForm) this.applyFox(FOX_POSES[index]);
-      else this.apply(POSES[index]);
+      if (this.foxForm) this.applyFox(FOX_WALK_POSES[index]);
+      else this.apply(WALK_POSES[index]);
     } else {
       this.walkTime = 0;
       this.poseIndex = -1;
@@ -207,11 +171,11 @@ export class Player {
   }
 
   private poseStand(): void {
-    if (this.foxForm) this.applyFox(FOX_STAND);
-    else this.apply(STAND);
+    if (this.foxForm) this.applyFox(FOX_WALK_STAND);
+    else this.apply(WALK_STAND);
   }
 
-  private apply(pose: Pose): void {
+  private apply(pose: WalkPose): void {
     this.legL.rotation.x = pose.legL;
     this.legR.rotation.x = pose.legR;
     this.armL.rotation.x = pose.armL;
@@ -221,7 +185,7 @@ export class Player {
     this.body.scale.set(scaleXZ, scaleY, scaleXZ);
   }
 
-  private applyFox(pose: FoxPose): void {
+  private applyFox(pose: FoxWalkPose): void {
     this.foxFl.rotation.x = pose.fl;
     this.foxFr.rotation.x = pose.fr;
     this.foxBl.rotation.x = pose.bl;

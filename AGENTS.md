@@ -1,11 +1,9 @@
 # For coding agents
 
-Pixel-art 3D browser game (Vite + TypeScript + Three.js). `npm run build` type-checks and builds `dist/`; a push to `main` publishes GitHub Pages.
+Pixel-art 3D browser game (Vite + TypeScript + Three.js). Node.js 24.
 
-After changing the game, prove the town controls still work with [`.cursor/skills/verify-hanabi-taikai/SKILL.md`](.cursor/skills/verify-hanabi-taikai/SKILL.md).
+Run `npm run check && npm run lint && npm test && npm run solve:train && npm run build`. After a town HUD or control change, also run `npm run test:browser`.
 
-| Rule | Enforced by |
-| --- | --- |
-| Type errors and build failures do not reach `main` | `npm run build` (`tsc --noEmit && vite build`) in CI `.github/workflows/ci.yml` |
-| The Pages build uses base `/hanabi-taikai/`, local dev and preview use `/` | `vite.config.ts` (`GITHUB_ACTIONS`) |
-| Saves stay under the `hanabi-taikai.` localStorage prefix | review only |
+Read [`docs/architecture.md`](docs/architecture.md) for decisions the source does not spell out. Pixel drawing judgment is in [`.cursor/skills/pixel-art/SKILL.md`](.cursor/skills/pixel-art/SKILL.md). Historical SDDs are in [`docs/archive/`](docs/archive/README.md).
+
+Do not drive port 5173 or the GitHub Pages site. Saves stay under the `hanabi-taikai.` localStorage prefix.

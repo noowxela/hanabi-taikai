@@ -8,13 +8,20 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "check": "tsc --noEmit",
+    "lint": "node --experimental-strip-types --no-warnings scripts/check-palette.ts && node --experimental-strip-types --no-warnings scripts/check-render.ts && node --experimental-strip-types --no-warnings scripts/check-docs.ts",
+    "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts",
+    "test:browser": "playwright test",
+    "check:pages": "node --experimental-strip-types --no-warnings scripts/check-pages-base.ts",
     "solve:train": "node --experimental-strip-types --no-warnings scripts/solve-train.ts"
   },
   "dependencies": {
     "three": "^0.186.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "@types/three": "^0.186.0",
+    "playwright": "^1.66.1",
     "typescript": "^5.9.3",
     "vite": "^7.3.8"
   },

@@ -1,4 +1,5 @@
-const PREFIX = 'hanabi-taikai.';
+export const SAVE_PREFIX = 'hanabi-taikai.';
+const PREFIX = SAVE_PREFIX;
 
 /** Reads `hanabi-taikai.<key>`; falls back when missing, unreadable, or rejected by `valid`. */
 export function loadJson<T>(key: string, fallback: T, valid: (value: unknown) => value is T): T {

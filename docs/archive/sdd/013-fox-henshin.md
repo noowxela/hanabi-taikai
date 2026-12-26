@@ -3,7 +3,7 @@
 - **Repo:** `01_project/o000o_active/hanabi-taikai`
 - **Status:** `implemented`
 - **Date:** 2026-10-07
-- **Related:** [architecture.md](../architecture.md), [011-campfire-seat.md](011-campfire-seat.md), [012-pixel-detail.md](012-pixel-detail.md)
+- **Related:** [architecture.md](../../architecture.md), [011-campfire-seat.md](011-campfire-seat.md), [012-pixel-detail.md](012-pixel-detail.md)
 
 ## 1. Context / current architecture
 

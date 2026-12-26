@@ -2,7 +2,7 @@
 
 | ID | Title | Status |
 | --- | --- | --- |
-| [000](../architecture.md) | Architecture baseline | implemented |
+| [000](../../architecture.md) | Architecture baseline | implemented |
 | [001](001-campfire-town-mvp.md) | Campfire town MVP (walkable town + koi pond) | implemented |
 | [002](002-pixel-look-polish.md) | Pixel look polish (outlines, OKLab, no dither) | implemented |
 | [003](003-koi-collection-side-view.md) | Koi collection side view | implemented |

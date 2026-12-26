@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { CAMERA_FAR, CAMERA_NEAR } from './cameraRig';
 import { PALETTE_HEX, paletteOklab, paletteSrgb } from './palette';
+import { pixelScale } from './pixelScale';
 
 /** World-space depth jump (units) that counts as a silhouette edge. */
 const OUTLINE_DEPTH = 0.5;
@@ -123,7 +124,7 @@ export class PixelPipeline {
     this.renderer.setSize(window.innerWidth, window.innerHeight);
     this.renderer.getDrawingBufferSize(this.drawSize);
 
-    this.scale = Math.max(2, Math.round(Math.min(this.drawSize.x, this.drawSize.y) / this.shortSide));
+    this.scale = pixelScale(Math.min(this.drawSize.x, this.drawSize.y), this.shortSide);
     this.lowWidth = Math.ceil(this.drawSize.x / this.scale);
     this.lowHeight = Math.ceil(this.drawSize.y / this.scale);
     this.target.setSize(this.lowWidth, this.lowHeight);

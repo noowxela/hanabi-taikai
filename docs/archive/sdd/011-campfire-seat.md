@@ -3,7 +3,7 @@
 - **Repo:** `01_project/o000o_active/hanabi-taikai`
 - **Status:** `implemented`
 - **Date:** 2026-10-06
-- **Related:** [architecture.md](../architecture.md), [001-campfire-town-mvp.md](001-campfire-town-mvp.md), [010-walk-cycle.md](010-walk-cycle.md)
+- **Related:** [architecture.md](../../architecture.md), [001-campfire-town-mvp.md](001-campfire-town-mvp.md), [010-walk-cycle.md](010-walk-cycle.md)
 
 ## 1. Context / current architecture
 
