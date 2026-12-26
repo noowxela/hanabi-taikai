@@ -18,7 +18,7 @@ From the repo root (`hanabi-taikai`):
 ```bash
 mkdir -p /tmp/hanabi-taikai-verify/evidence
 PORT=5198
-if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+if ss -ltnH "sport = :$PORT" | grep -q .; then   # or: lsof -nP -iTCP:"$PORT" -sTCP:LISTEN
   echo "port $PORT is already taken; pick another free port above 5173"
   exit 1
 fi
@@ -46,7 +46,7 @@ Ready when `server.log` contains `Local:` and this succeeds:
   /tmp/hanabi-taikai-verify/server.pid
 ```
 
-The script is read-only. It exits 0 only when all of these are true:
+The script is read-only. It uses `lsof` when installed and `ss` otherwise. It exits 0 only when all of these are true:
 
 - `curl` of the URL returns HTML containing `营火会小镇`
 - something is listening on that port
@@ -110,7 +110,8 @@ Do not claim a skipped entry point was verified through a different one. `变` a
 Kill only the listener that doctor accepted. Never kill by process name.
 
 ```bash
-PID=$(lsof -nP -iTCP:"$(sed -n 's#.*:\([0-9][0-9]*\).*#\1#p' /tmp/hanabi-taikai-verify/url)" -sTCP:LISTEN -t | head -1)
+PORT=$(sed -n 's#.*:\([0-9][0-9]*\).*#\1#p' /tmp/hanabi-taikai-verify/url)
+PID=$(ss -ltnpH "sport = :$PORT" | sed -n 's/.*pid=\([0-9][0-9]*\).*/\1/p' | head -1)   # or: lsof -nP -iTCP:"$PORT" -sTCP:LISTEN -t
 # Confirm doctor still ties this PID to server.pid, then:
 kill "$PID"
 ```
