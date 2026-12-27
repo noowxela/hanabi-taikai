@@ -3,7 +3,7 @@
 - **Repo:** `01_project/o000o_active/hanabi-taikai`
 - **Status:** `implemented`
 - **Date:** 2026-10-06
-- **Related:** [architecture.md](../architecture.md), [005](005-night-market-train.md), [006](006-campfire-watch.md), [007](007-pixel-pal-arcade.md)
+- **Related:** [architecture.md](../../architecture.md), [005](005-night-market-train.md), [006](006-campfire-watch.md), [007](007-pixel-pal-arcade.md)
 
 ## 1. Context / current architecture
 

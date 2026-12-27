@@ -3,7 +3,7 @@
 - **Repo:** `01_project/o000o_active/hanabi-taikai`
 - **Status:** `implemented`
 - **Date:** 2026-10-07
-- **Related:** [009-sound.md](009-sound.md), [architecture.md](../architecture.md)
+- **Related:** [009-sound.md](009-sound.md), [architecture.md](../../architecture.md)
 
 ## 1. Context / current architecture
 

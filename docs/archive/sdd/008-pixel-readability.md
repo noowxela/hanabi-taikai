@@ -3,7 +3,7 @@
 - **Repo:** `01_project/o000o_active/hanabi-taikai`
 - **Status:** `implemented`
 - **Date:** 2026-10-06
-- **Related:** [architecture.md](../architecture.md), [002-pixel-look-polish.md](002-pixel-look-polish.md), `.cursor/skills/pixel-art/SKILL.md`
+- **Related:** [architecture.md](../../architecture.md), [002-pixel-look-polish.md](002-pixel-look-polish.md), `.cursor/skills/pixel-art/SKILL.md`
 
 ## 1. Context / current architecture
 

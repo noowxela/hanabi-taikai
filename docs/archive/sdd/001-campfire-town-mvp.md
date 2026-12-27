@@ -3,11 +3,11 @@
 - **Repo:** `01_project/o000o_active/hanabi-taikai`
 - **Status:** `implemented`
 - **Date:** 2026-10-06
-- **Related:** [architecture.md](../architecture.md)
+- **Related:** [architecture.md](../../architecture.md)
 
 ## 1. Context / current architecture
 
-Empty repo; see [architecture.md](../architecture.md) for the baseline this SDD creates.
+Empty repo; see [architecture.md](../../architecture.md) for the baseline this SDD creates.
 
 ## 2. Problem and non-goals
 
