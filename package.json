@@ -12,7 +12,8 @@
     "test": "node --experimental-strip-types --no-warnings --test tests/*.test.ts",
     "test:browser": "playwright test",
     "check:pages": "node --experimental-strip-types --no-warnings scripts/check-pages-base.ts",
-    "solve:train": "node --experimental-strip-types --no-warnings scripts/solve-train.ts"
+    "solve:train": "node --experimental-strip-types --no-warnings scripts/solve-train.ts",
+    "bench": "node scripts/bench.mjs"
   },
   "dependencies": {
     "three": "^0.186.1"
